@@ -14,7 +14,7 @@ Open `index.html` in a browser (or serve the folder) and hit the green **DROP** 
 | `assets/franky-logo.avif` | Header logo, empty-board and tie dialog |
 | `assets/nibbles-clan.avif` | The Nibbles clan, right side of the header |
 | `assets/franky-grass.avif` | Franky lounging in the grass, footer |
-| `assets/nibble-4168.png` | *(add this)* The prize Nibble. Without it the page tries the remote image URLs, then a drawn placeholder |
+| `assets/nibble-4168.avif` | The prize Nibble, in the prize card and winner popup |
 | `assets/stmcfly.png` | *(add this)* STMcFly skin thumbnail next to the post link. Hidden if missing |
 
 Franky the Frog and The Nibbles belong to Lonely Lily Studios.
