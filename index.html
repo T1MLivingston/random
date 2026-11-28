@@ -358,7 +358,7 @@ class Plinko{
 /* State */
 const state={names:[...POST_ENTRIES],layout:'classic',pegs:preset('classic'),palette:'franky',speed:1,sound:false,autoShuffle:false};
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&typeof s==='object'){if(Array.isArray(s.names)&&s.names.every(n=>typeof n==='string'&&n.length<=40))state.names=s.names.slice(0,200);if(PALETTES[s.palette])state.palette=s.palette;if(['classic','scatter','party'].includes(s.layout)){state.layout=s.layout;state.pegs=preset(s.layout);}if([1,1.5,2].includes(s.speed))state.speed=s.speed;state.sound=!!s.sound;state.autoShuffle=!!s.autoShuffle;}}catch{}
-let nextPuff=8,game=null,paused=false,phase='idle',tieLevel=0,pendingTie=null,history=[],finalWinner=null,lastFrame=0,acc=0,lastUI=0,sparks=[],soundCtx=null,lastSound=0,toastT,display=false;
+let game=null,paused=false,phase='idle',tieLevel=0,pendingTie=null,history=[],finalWinner=null,lastFrame=0,acc=0,lastUI=0,sparks=[],soundCtx=null,lastSound=0,toastT,display=false;
 const canvas=$('board'),ctx=canvas.getContext('2d'),reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const running=()=>!!game&&!game.done;
 const locked=()=>running()||!!pendingTie||phase==='tiebreak';
@@ -426,7 +426,7 @@ function render(flash){
 /* Game flow */
 function setNames(n){if(locked())return;if(n.length>200){toast('This board holds up to 200 names.');return;}state.names=n;persist();resetAll();}
 function resetAll(){game=null;paused=false;phase='idle';tieLevel=0;pendingTie=null;history=[];finalWinner=null;acc=0;sparks=[];['winDlg','tieDlg'].forEach(d=>$(d).open&&$(d).close());render();draw();}
-function begin(names,total){nextPuff=total<=TIE_BALLS?2:8;game=new Plinko(names,state.pegs,total);paused=false;acc=0;lastFrame=performance.now();sparks=[];if(state.sound)initSound();render();}
+function begin(names,total){game=new Plinko(names,state.pegs,total);paused=false;acc=0;lastFrame=performance.now();sparks=[];if(state.sound)initSound();render();}
 function startMain(){
   if(locked()||state.names.length<2||finalWinner)return;
   if(state.autoShuffle){state.names=shuffle(state.names);shuffleBoard();persist();render(true);draw();}
@@ -507,7 +507,7 @@ function draw(){
 }
 function frame(now){
   const el2=lastFrame?Math.min((now-lastFrame)/1000,.05):0;lastFrame=now;
-  if(running()&&!paused&&!document.hidden){acc+=el2*state.speed;let st=0;while(acc>=1/120&&st<16&&!game.done){game.step(1/120);if(!reduced)for(const h of game.hits.slice(0,3))sparks.push({...h,life:.3});if(state.sound&&game.hits.length&&now-lastSound>65){lastSound=now;beep(400+game.hits[0].y/H*750);}acc-=1/120;st++;}const L=game.landed.length;if(L>=nextPuff){nextPuff+=phase==='tiebreak'?2:8;burst(phase==='tiebreak'?10:14);}if(game.done)finish();}
+  if(running()&&!paused&&!document.hidden){acc+=el2*state.speed;let st=0;while(acc>=1/120&&st<16&&!game.done){game.step(1/120);if(!reduced)for(const h of game.hits.slice(0,3))sparks.push({...h,life:.3});if(state.sound&&game.hits.length&&now-lastSound>65){lastSound=now;beep(400+game.hits[0].y/H*750);}acc-=1/120;st++;}if(game.done)finish();}
   sparks=sparks.filter(s=>(s.life-=el2)>0).slice(-90);
   if(now-lastUI>140){renderScores();renderStatus();lastUI=now;}
   draw();requestAnimationFrame(frame);
