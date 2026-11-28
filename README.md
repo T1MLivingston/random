@@ -6,6 +6,7 @@ Open `index.html` in a browser (or serve the folder) and hit the green **DROP** 
 - 100 balls drop across one slot per entrant. Most balls wins; ties go to a 10-ball tiebreaker.
 - The 19 entrants from the X post load by default. Use **Load post entries** to restore them.
 - Randomness uses `crypto.getRandomValues`.
+- In Display mode, a faint **Cam** button in the top bar shows your webcam in a round bubble for screen recordings. Drag it to move it, double-click to resize. It needs the https link (or localhost) and camera permission. Nothing is recorded or uploaded.
 
 ## Assets
 

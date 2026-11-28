@@ -21,15 +21,14 @@ button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer}bu
 /* Hero band uses the Franky Hub room art */
 .hero{position:relative;color:var(--cream);background:var(--ink) url("https://framerusercontent.com/images/A0AwET6jj4UFxPEfGDpxCTxCrc.png?width=2400") center 40%/cover;border-bottom:6px solid var(--green)}
 .hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#1b1c21f2 0%,#1b1c21c4 55%,#1b1c2166 100%)}
-.hero-in{position:relative;max-width:1500px;margin:auto;padding:22px 4% 26px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.hero-in{position:relative;max-width:1500px;margin:auto;padding:12px 4% 14px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:14px}
-.brand .logo{width:64px;height:auto;flex:none;filter:drop-shadow(0 4px 0 #0e1116)}
-.hero-in{align-items:flex-end}
-.brand{flex:1;align-self:center}
-.hero-actions{align-self:center}
-.clan{display:block;height:clamp(120px,13vw,200px);width:auto;margin:-10px 0 -26px;filter:drop-shadow(0 6px 0 #0e1116)}
+.brand .logo{width:50px;height:auto;flex:none;filter:drop-shadow(0 3px 0 #0e1116)}
+.brand{flex:1}
+.roster{overflow:hidden}
+.clan{display:block;width:calc(100% + 36px);max-width:none;height:auto;margin:10px -18px -18px;padding:8px 10px 0;background:linear-gradient(#fffdf700 55%,#30df6b40 55%);border-top:2px dashed var(--line)}
 .brand small{display:block;color:#c9d3dc;font-size:13px;margin-top:2px}
-h1{font-size:clamp(28px,3.4vw,46px);line-height:1.05;margin:0;font-weight:800;letter-spacing:-1px}
+h1{font-size:clamp(26px,2.6vw,36px);line-height:1.05;margin:0;font-weight:800;letter-spacing:-1px}
 h1 span{color:var(--gold)}
 .hero-actions{display:flex;gap:10px;align-items:center}
 .btn{min-height:44px;padding:10px 16px;border-radius:12px;border:2px solid var(--ink);background:var(--cream);font-weight:700;font-size:14px;display:inline-flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 3px 0 var(--ink);transition:transform .12s,box-shadow .12s}
@@ -39,8 +38,8 @@ h1 span{color:var(--gold)}
 .btn.small{min-height:38px;padding:7px 12px;font-size:13px}
 .link{background:none;border:0;padding:4px 0;font-size:13px;font-weight:600;color:var(--slate);text-decoration:underline;text-underline-offset:3px}
 
-main{max-width:1500px;margin:auto;padding:26px 4% 10px}
-.workspace{display:grid;grid-template-columns:minmax(250px,1fr) minmax(360px,2fr) minmax(260px,1fr);gap:22px;align-items:start}
+main{max-width:1500px;margin:auto;padding:18px 4% 10px}
+.workspace{display:grid;grid-template-columns:minmax(290px,1.15fr) minmax(360px,2fr) minmax(260px,1fr);gap:22px;align-items:start}
 .card{background:#fffdf7;border:2px solid var(--ink);border-radius:var(--r);padding:18px;box-shadow:0 5px 0 var(--ink)}
 .card+.card{margin-top:20px}
 .card h2{font-size:20px;margin:0;font-weight:800;letter-spacing:-.4px}
@@ -55,8 +54,8 @@ main{max-width:1500px;margin:auto;padding:26px 4% 10px}
 .tools{display:flex;gap:8px;margin:10px 0 0;flex-wrap:wrap}.tools .btn{flex:1}
 .shuffle{width:100%;margin-top:12px;font-size:16px;min-height:50px}
 .list-head{display:flex;justify-content:space-between;align-items:center;margin-top:16px;padding-bottom:6px;border-bottom:2px solid var(--ink);font-size:12px;font-weight:700;color:var(--slate)}
-.names{list-style:none;margin:0;padding:0;max-height:420px;overflow:auto}
-.names li{display:flex;align-items:center;gap:10px;min-height:42px;border-bottom:1px dashed var(--line);font-size:15px;padding:3px 0}
+.names{list-style:none;margin:0;padding:0 4px 0 0;max-height:216px;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.names li{display:flex;align-items:center;gap:10px;min-height:38px;border-bottom:1px dashed var(--line);font-size:15px;padding:3px 0}
 .names .num{font:700 12px ui-monospace,monospace;color:var(--muted);width:24px}
 .names .dot{width:12px;height:12px;border-radius:4px;border:1.5px solid var(--ink);flex:none}
 .names .nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
@@ -167,19 +166,29 @@ textarea{width:100%;min-height:200px;border:2px solid var(--ink);border-radius:1
 .all div{display:grid;grid-template-columns:44px 1fr 44px;gap:8px;padding:10px 4px;border-bottom:1px dashed var(--line);font-size:15px}
 .all div span:first-child{color:var(--muted);font:700 12px ui-monospace,monospace;align-self:center}.all strong{text-align:right}
 .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:30;background:var(--ink);color:var(--cream);border-radius:14px;padding:12px 18px;font-size:14px;max-width:min(90vw,520px);box-shadow:0 6px 24px #0004;border:2px solid var(--green)}
-.confetti{position:fixed;top:0;pointer-events:none;z-index:40;width:8px;height:12px;animation:fall 2.6s ease-in forwards}
-@keyframes fall{0%{transform:translateY(-20px) rotate(0);opacity:1}100%{transform:translateY(96vh) rotate(680deg);opacity:0}}
+.fx{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:transparent;overflow:hidden;pointer-events:none;z-index:40}
+.confetti{position:absolute;top:-24px;border-radius:2px;animation:fall var(--d,2.8s) cubic-bezier(.3,.4,.6,1) forwards}
+@keyframes fall{0%{transform:translate(0,0) rotate(0);opacity:1}85%{opacity:1}100%{transform:translate(var(--dx,0),104vh) rotate(var(--rot,700deg));opacity:0}}
+.cam-btn{display:none!important}
+body.show .cam-btn{display:inline-flex!important;opacity:.3;min-height:36px;padding:6px 10px;font-size:12px}
+body.show .cam-btn:hover,body.show .cam-btn:focus-visible,body.show .cam-btn[aria-pressed="true"]{opacity:1}
+.cam-btn[aria-pressed="true"] .rec{background:#ff3b3b;box-shadow:0 0 0 3px #ff3b3b44}
+.cam-btn .rec{width:9px;height:9px;border-radius:50%;background:#8a97a3}
+.cam{position:fixed;inset:auto 24px 24px auto;margin:0;padding:0;width:230px;height:230px;border-radius:50%;overflow:hidden;border:5px solid var(--green);background:var(--ink);box-shadow:0 8px 0 var(--ink),0 10px 30px #0006;cursor:grab;touch-action:none;z-index:45}
+.cam:not(.on){display:none}
+.cam.big{width:340px;height:340px}.cam.dragging{cursor:grabbing}
+.cam video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1);display:block;pointer-events:none}
 
 /* Display mode for the big screen */
-body.show .roster,body.show .settings-card,body.show footer,body.show .clan,body.show .foot,body.show .hero .brand small{display:none}
+body.show .roster,body.show .settings-card,body.show footer,body.show .foot,body.show .hero .brand small{display:none}
 body.show .workspace{grid-template-columns:minmax(300px,700px) 300px;justify-content:center}
 body.show .game{width:min(100%,calc((100dvh - 250px)*.723 + 80px));justify-self:center}
 body.show .hero-in{padding:12px 3%}body.show main{padding-top:14px}
 
-@media(max-width:1100px){.workspace{grid-template-columns:240px minmax(320px,1fr)}.side{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.side .card+.card{margin-top:0}.prize-art{aspect-ratio:4/3}
+@media(max-width:1100px){.workspace{grid-template-columns:280px minmax(320px,1fr)}.side{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.side .card+.card{margin-top:0}.prize-art{aspect-ratio:4/3}
 body.show .workspace{grid-template-columns:minmax(280px,1fr) 260px}body.show .side{grid-column:auto;display:block}body.show .side .card+.card{margin-top:20px}}
 @media(max-width:760px){.workspace{display:flex;flex-direction:column}.game{order:0;width:100%}.roster{order:1;width:100%}.side{order:2;display:flex;flex-direction:column;width:100%}.side .card+.card{margin-top:0}
-.rail{width:62px;padding-top:30px}.shell-top small{display:none}.release{width:60px;height:130px}.controls,.bar,.foot{margin-right:62px}.hero-actions .btn{padding:8px 12px;font-size:13px}.clan{display:none}.brand .logo{width:52px}.foot-in{flex-direction:column;align-items:center;text-align:center}.foot-text{justify-content:center}}
+.rail{width:62px;padding-top:30px}.shell-top small{display:none}.release{width:60px;height:130px}.controls,.bar,.foot{margin-right:62px}.hero-actions .btn{padding:8px 12px;font-size:13px}.brand .logo{width:44px}.foot-in{flex-direction:column;align-items:center;text-align:center}.foot-text{justify-content:center}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.confetti{display:none}}
 </style>
 </head>
@@ -189,8 +198,7 @@ body.show .workspace{grid-template-columns:minmax(280px,1fr) 260px}body.show .si
     <img class="logo" src="assets/franky-logo.avif" alt="" width="147" height="136">
     <div><h1>Franky Plinko<span>.</span></h1><small>Nibble #4168 giveaway · 100 balls decide it</small></div>
   </div>
-  <div class="hero-actions"><button id="displayBtn" class="btn dark" aria-pressed="false">▣ <span id="displayLabel">Display mode</span></button></div>
-  <img class="clan" src="assets/nibbles-clan.avif" alt="Franky and the Nibbles clan" width="1864" height="1071">
+  <div class="hero-actions"><button id="camBtn" class="btn dark cam-btn" type="button" aria-pressed="false" title="Show your camera on screen for recording"><span class="rec"></span><span id="camLabel">Cam</span></button><button id="displayBtn" class="btn dark" aria-pressed="false">▣ <span id="displayLabel">Display mode</span></button></div>
 </div></header>
 
 <main><section class="workspace" aria-label="Franky Plinko giveaway">
@@ -203,6 +211,7 @@ body.show .workspace{grid-template-columns:minmax(280px,1fr) 260px}body.show .si
     <div class="list-head"><span>SLOT · NAME</span><span><button id="loadPost" class="link" type="button">Load post entries</button> · <button id="clearBtn" class="link" type="button">Clear all</button></span></div>
     <ul id="names" class="names" aria-label="Entrants in slot order"></ul>
     <p class="note">Slot order is locked once balls drop. Your list stays in this browser until you clear it.</p>
+    <img class="clan" src="assets/nibbles-clan.avif" alt="Franky and the Nibbles clan" width="1864" height="1071">
   </aside>
 
   <div class="game">
@@ -252,7 +261,7 @@ body.show .workspace{grid-template-columns:minmax(280px,1fr) 260px}body.show .si
 </section></main>
 <footer><div class="foot-in"><img class="lounge" src="assets/franky-grass.avif" alt="Franky the Frog lounging in the grass" width="450" height="500" loading="lazy"><div class="foot-text"><span><strong>Franky Plinko</strong>Nibble #4168 giveaway</span><span>Franky the Frog and The Nibbles belong to Lonely Lily Studios.</span></div></div></footer>
 
-<div id="announcer" class="sr-only" aria-live="polite"></div><div id="toast" class="toast" role="status" hidden></div>
+<div id="announcer" class="sr-only" aria-live="polite"></div><div id="fx" class="fx" popover="manual" aria-hidden="true"></div><div id="camBox" class="cam" popover="manual" title="Drag to move. Double-click to resize."><video id="camVid" autoplay muted playsinline></video></div><div id="toast" class="toast" role="status" hidden></div>
 
 <dialog id="pasteDlg"><form id="pasteForm"><button type="button" class="x-close close" aria-label="Close">×</button><h2>Paste the list</h2><p>One name per line, or separated by commas. A CSV with a Name column works too.</p><label class="sr-only" for="pasteIn">Names</label><textarea id="pasteIn" placeholder="Here4it&#10;Chonker00&#10;JeremyKnows"></textarea><div class="modes"><label><input type="radio" name="mode" value="replace" checked> Replace list</label><label><input type="radio" name="mode" value="append"> Add to list</label></div><p id="pasteErr" class="err" role="alert"></p><button class="btn green" type="submit" style="width:100%">Add to the pond</button></form></dialog>
 
@@ -304,7 +313,7 @@ class Plinko{
 /* State */
 const state={names:[...POST_ENTRIES],layout:'classic',pegs:preset('classic'),palette:'franky',speed:1,sound:false,autoShuffle:false,customImg:null};
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&typeof s==='object'){if(Array.isArray(s.names)&&s.names.every(n=>typeof n==='string'&&n.length<=40))state.names=s.names.slice(0,200);if(PALETTES[s.palette])state.palette=s.palette;if(['classic','scatter','party'].includes(s.layout)){state.layout=s.layout;state.pegs=preset(s.layout);}if([1,1.5,2].includes(s.speed))state.speed=s.speed;state.sound=!!s.sound;state.autoShuffle=!!s.autoShuffle;if(typeof s.customImg==='string'&&s.customImg.startsWith('data:image/'))state.customImg=s.customImg;}}catch{}
-let game=null,paused=false,phase='idle',tieLevel=0,pendingTie=null,history=[],finalWinner=null,lastFrame=0,acc=0,lastUI=0,sparks=[],soundCtx=null,lastSound=0,toastT,display=false;
+let nextPuff=8,game=null,paused=false,phase='idle',tieLevel=0,pendingTie=null,history=[],finalWinner=null,lastFrame=0,acc=0,lastUI=0,sparks=[],soundCtx=null,lastSound=0,toastT,display=false;
 const canvas=$('board'),ctx=canvas.getContext('2d'),reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const running=()=>!!game&&!game.done;
 const locked=()=>running()||!!pendingTie||phase==='tiebreak';
@@ -371,7 +380,7 @@ function render(flash){
 /* Game flow */
 function setNames(n){if(locked())return;if(n.length>200){toast('This board holds up to 200 names.');return;}state.names=n;persist();resetAll();}
 function resetAll(){game=null;paused=false;phase='idle';tieLevel=0;pendingTie=null;history=[];finalWinner=null;acc=0;sparks=[];['winDlg','tieDlg'].forEach(d=>$(d).open&&$(d).close());render();draw();}
-function begin(names,total){game=new Plinko(names,state.pegs,total);paused=false;acc=0;lastFrame=performance.now();sparks=[];if(state.sound)initSound();render();}
+function begin(names,total){nextPuff=total<=TIE_BALLS?2:8;game=new Plinko(names,state.pegs,total);paused=false;acc=0;lastFrame=performance.now();sparks=[];if(state.sound)initSound();render();}
 function startMain(){
   if(locked()||state.names.length<2||finalWinner)return;
   if(state.autoShuffle){state.names=shuffle(state.names);persist();render(true);}
@@ -392,7 +401,7 @@ function finish(){
     $('tieMsg').textContent=`Only these names go again. ${TIE_BALLS} fresh balls, slots reshuffled.`;
     $('tieNames').replaceChildren(...w.map(x=>el('span','',x.name)));
     $('announcer').textContent=`Tie between ${w.map(x=>x.name).join(' and ')} with ${w[0].count} balls each. Tiebreaker needed.`;
-    setTimeout(()=>$('tieDlg').showModal(),600);
+    setTimeout(()=>openDlg($('tieDlg')),600);
     if(state.sound)[440,392].forEach((f,i)=>setTimeout(()=>beep(f,.18),i*160));
     return;
   }
@@ -400,12 +409,22 @@ function finish(){
   $('winName').textContent=finalWinner;$('winCount').textContent=w[0].count;$('winOf').textContent=`of ${game.total} balls`;
   $('winDetail').textContent=tieLevel?`Won after ${tieLevel} tiebreaker${tieLevel>1?'s':''}. ${state.names.length} entrants in the main drop.`:`Won the main drop outright against ${state.names.length-1} other entrant${state.names.length>2?'s':''}.`;
   $('announcer').textContent=`${finalWinner} wins Nibble 4168 with ${w[0].count} of ${game.total} balls.`;
-  setTimeout(()=>{$('winDlg').showModal();celebrate();},500);
+  setTimeout(()=>{openDlg($('winDlg'));celebrate();},500);
   if(state.sound)[523,659,784,1046].forEach((f,i)=>setTimeout(()=>beep(f,.16),i*120));
 }
 function initSound(){try{soundCtx||=new (window.AudioContext||window.webkitAudioContext)();if(soundCtx.state==='suspended')soundCtx.resume();}catch{state.sound=false;}}
 function beep(freq,dur=.025){if(!state.sound||!soundCtx||soundCtx.state!=='running')return;const t=soundCtx.currentTime,o=soundCtx.createOscillator(),g=soundCtx.createGain();o.frequency.setValueAtTime(freq,t);g.gain.setValueAtTime(.02,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g);g.connect(soundCtx.destination);o.start(t);o.stop(t+dur+.01);}
-function celebrate(){if(reduced)return;const c=[...SLOT_COLORS];for(let i=0;i<45;i++){const n=el('i','confetti');n.style.left=`${random()*100}%`;n.style.background=c[i%c.length];n.style.animationDelay=`${random()*.4}s`;document.body.append(n);setTimeout(()=>n.remove(),3200);}}
+const fx=$('fx'),camBox=$('camBox'),hasPop=typeof fx.showPopover==='function';
+function lift(n){n.classList.add('on');if(!hasPop)return;try{if(n.matches(':popover-open'))n.hidePopover();n.showPopover();}catch{}}
+function raiseOverlays(){lift(fx);if(camStream)lift(camBox);}
+function openDlg(d){d.showModal();raiseOverlays();}
+function burst(count,spread=0){if(reduced)return;if(!fx.childElementCount)lift(fx);const c=[...SLOT_COLORS,'#fff9eb'];for(let i=0;i<count;i++){const n=el('i','confetti'),w=6+random()*7,d=2.4+random()*2.2,delay=random()*spread;n.style.cssText=`left:${random()*100}%;width:${w}px;height:${w*(1.2+random()*.8)}px;background:${c[Math.floor(random()*c.length)]};--d:${d}s;--dx:${(random()-.5)*220}px;--rot:${(random()<.5?-1:1)*(360+random()*900)}deg;animation-delay:${delay}s;${random()<.3?'border-radius:50%;':''}`;fx.append(n);setTimeout(()=>n.remove(),(d+delay)*1000+200);}}
+function celebrate(){burst(140,.5);setTimeout(()=>burst(110,.8),900);setTimeout(()=>burst(90,1),2000);setTimeout(()=>burst(70,1.2),3300);}
+let camStream=null;
+async function camOn(){if(!navigator.mediaDevices?.getUserMedia){toast('This browser cannot open a camera here. Use the live https link.');return;}
+  try{camStream=await navigator.mediaDevices.getUserMedia({video:{width:{ideal:720},height:{ideal:720},facingMode:'user'},audio:false});}catch(e){camStream=null;toast(e.name==='NotAllowedError'?'Camera blocked. Allow it in the address bar and try again.':'No camera found.');return;}
+  $('camVid').srcObject=camStream;lift(camBox);$('camBtn').setAttribute('aria-pressed','true');$('camLabel').textContent='Cam on';}
+function camOff(){camStream?.getTracks().forEach(t=>t.stop());camStream=null;$('camVid').srcObject=null;if(hasPop){try{camBox.hidePopover();}catch{}}camBox.classList.remove('on');$('camBtn').setAttribute('aria-pressed','false');$('camLabel').textContent='Cam';}
 
 /* Drawing */
 function circle(x,y,r,f){ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fillStyle=f;ctx.fill();}
@@ -441,7 +460,7 @@ function draw(){
 }
 function frame(now){
   const el2=lastFrame?Math.min((now-lastFrame)/1000,.05):0;lastFrame=now;
-  if(running()&&!paused&&!document.hidden){acc+=el2*state.speed;let st=0;while(acc>=1/120&&st<16&&!game.done){game.step(1/120);if(!reduced)for(const h of game.hits.slice(0,3))sparks.push({...h,life:.3});if(state.sound&&game.hits.length&&now-lastSound>65){lastSound=now;beep(400+game.hits[0].y/H*750);}acc-=1/120;st++;}if(game.done)finish();}
+  if(running()&&!paused&&!document.hidden){acc+=el2*state.speed;let st=0;while(acc>=1/120&&st<16&&!game.done){game.step(1/120);if(!reduced)for(const h of game.hits.slice(0,3))sparks.push({...h,life:.3});if(state.sound&&game.hits.length&&now-lastSound>65){lastSound=now;beep(400+game.hits[0].y/H*750);}acc-=1/120;st++;}const L=game.landed.length;if(L>=nextPuff){nextPuff+=phase==='tiebreak'?2:8;burst(phase==='tiebreak'?10:14);}if(game.done)finish();}
   sparks=sparks.filter(s=>(s.life-=el2)>0).slice(-90);
   if(now-lastUI>140){renderScores();renderStatus();lastUI=now;}
   draw();requestAnimationFrame(frame);
@@ -450,11 +469,11 @@ function frame(now){
 /* Events */
 $('addForm').addEventListener('submit',e=>{e.preventDefault();const n=$('nameInput').value.trim().replace(/\s+/g,' ');if(!n)return;if(state.names.some(x=>x.toLowerCase()===n.toLowerCase()))toast(`${n} is already in. Added again as a second entry.`);setNames([...state.names,n]);$('nameInput').value='';$('nameInput').focus();});
 $('shuffleBtn').addEventListener('click',()=>{if(locked()||state.names.length<2)return;state.names=shuffle(state.names);persist();game=null;history=[];finalWinner=null;render(true);draw();$('announcer').textContent='Order shuffled. New slot order: '+state.names.join(', ');beep(880,.06);toast('Order shuffled. Slots are set.');});
-$('pasteBtn').addEventListener('click',()=>{$('pasteErr').textContent='';$('pasteDlg').showModal();$('pasteIn').focus();});
+$('pasteBtn').addEventListener('click',()=>{$('pasteErr').textContent='';openDlg($('pasteDlg'));$('pasteIn').focus();});
 $('pasteForm').addEventListener('submit',e=>{e.preventDefault();try{const n=namesFromText($('pasteIn').value);if(!n.length)throw new Error('Add at least one name first.');const mode=new FormData(e.target).get('mode');const list=mode==='append'?[...state.names,...n]:n;if(list.length>200)throw new Error('Up to 200 names per board.');setNames(list);$('pasteDlg').close();$('pasteIn').value='';toast(`${n.length} names added.`);}catch(err){$('pasteErr').textContent=err.message;}});
 $('csvBtn').addEventListener('click',()=>$('csvInput').click());
 $('csvInput').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{if(f.size>1048576)throw new Error('Use a file under 1 MB.');const n=namesFromText(await f.text());if(!n.length)throw new Error('No names found in that file.');if(n.length>200)throw new Error('Up to 200 names per board.');const go=()=>{setNames(n);toast(`${n.length} names imported.`);};state.names.length?ask('Replace the list?',`The file has ${n.length} names. Importing replaces the current ${state.names.length}.`,'Import',go):go();}catch(err){toast(err.message);}});
-let cb=null;function ask(t,m,label,fn){$('cTitle').textContent=t;$('cMsg').textContent=m;$('cYes').textContent=label;cb=fn;$('confirmDlg').showModal();}
+let cb=null;function ask(t,m,label,fn){$('cTitle').textContent=t;$('cMsg').textContent=m;$('cYes').textContent=label;cb=fn;openDlg($('confirmDlg'));}
 $('cYes').addEventListener('click',()=>{$('confirmDlg').close();const f=cb;cb=null;f?.();});$('cNo').addEventListener('click',()=>$('confirmDlg').close());
 $('loadPost').addEventListener('click',()=>ask('Load the post entries?',`Replaces the list with the ${POST_ENTRIES.length} names from the X post.`,'Load entries',()=>{setNames([...POST_ENTRIES]);toast(`${POST_ENTRIES.length} entries loaded.`);}));
 $('clearBtn').addEventListener('click',()=>ask('Clear every name?','This empties the entrant list on this device.','Clear list',()=>setNames([])));
@@ -467,15 +486,20 @@ const palBox=$('palettes');Object.entries(PALETTES).forEach(([k,c])=>{const b=el
 $('speedSel').addEventListener('change',e=>{state.speed=+e.target.value;persist();});
 $('autoShuf').addEventListener('change',e=>{state.autoShuffle=e.target.checked;persist();});
 $('soundT').addEventListener('change',e=>{state.sound=e.target.checked;if(state.sound){initSound();beep(660,.08);}persist();});
-$('allBtn').addEventListener('click',()=>{renderAll();$('allDlg').showModal();});
+$('allBtn').addEventListener('click',()=>{renderAll();openDlg($('allDlg'));});
 $('swapImg').addEventListener('click',()=>$('imgInput').click());
 $('imgInput').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';if(!f)return;if(f.size>3*1048576){toast('Pick an image under 3 MB.');return;}const r=new FileReader();r.onload=()=>{state.customImg=r.result;persist();refreshPrize();toast('Prize image updated.');};r.readAsDataURL(f);});
 $('copyBtn').addEventListener('click',async()=>{const last=history[history.length-1];const t=`Nibble #4168 winner: ${finalWinner}! ${last?`${Math.max(...last.counts)} of ${last.label==='Main drop'?MAIN_BALLS:TIE_BALLS} balls`:''}${tieLevel?` after ${tieLevel} tiebreaker${tieLevel>1?'s':''}`:''}. ${state.names.length} entrants in Franky Plinko.`;try{await navigator.clipboard.writeText(t);toast('Result copied.');}catch{toast(t);}});
 document.querySelectorAll('.close').forEach(b=>b.addEventListener('click',()=>b.closest('dialog').close()));
 document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target!==d)return;const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close();}));
-function setDisplay(v){display=v;document.body.classList.toggle('show',v);$('displayLabel').textContent=v?'Exit display':'Display mode';$('displayBtn').setAttribute('aria-pressed',String(v));}
-$('displayBtn').addEventListener('click',async()=>{setDisplay(!display);try{if(display)await document.documentElement.requestFullscreen?.();else if(document.fullscreenElement)await document.exitFullscreen();}catch{}});
+function setDisplay(v){display=v;if(!v&&camStream)camOff();document.body.classList.toggle('show',v);$('displayLabel').textContent=v?'Exit display':'Display mode';$('displayBtn').setAttribute('aria-pressed',String(v));}
+$('displayBtn').addEventListener('click',async()=>{setDisplay(!display);try{if(display)await document.documentElement.requestFullscreen?.();else if(document.fullscreenElement)await document.exitFullscreen();}catch{}raiseOverlays();});
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&display)setDisplay(false);});
+$('camBtn').addEventListener('click',()=>camStream?camOff():camOn());
+{let drag=null;camBox.addEventListener('pointerdown',e=>{const r=camBox.getBoundingClientRect();drag={dx:e.clientX-r.left,dy:e.clientY-r.top};camBox.setPointerCapture(e.pointerId);camBox.classList.add('dragging');});
+camBox.addEventListener('pointermove',e=>{if(!drag)return;const w=camBox.offsetWidth,x=Math.max(0,Math.min(innerWidth-w,e.clientX-drag.dx)),y=Math.max(0,Math.min(innerHeight-w,e.clientY-drag.dy));Object.assign(camBox.style,{left:x+'px',top:y+'px',right:'auto',bottom:'auto'});});
+const end=()=>{drag=null;camBox.classList.remove('dragging');};camBox.addEventListener('pointerup',end);camBox.addEventListener('pointercancel',end);
+camBox.addEventListener('dblclick',()=>{camBox.classList.toggle('big');const r=camBox.getBoundingClientRect();if(r.right>innerWidth||r.bottom>innerHeight)Object.assign(camBox.style,{left:'',top:'',right:'',bottom:''});});}
 document.addEventListener('visibilitychange',()=>{lastFrame=performance.now();acc=0;});
 document.fonts?.ready.then(draw);
 refreshPrize();render();requestAnimationFrame(frame);
