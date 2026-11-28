@@ -41,7 +41,10 @@ h1 span{color:var(--gold)}
 main{max-width:1500px;margin:auto;padding:18px 4% 10px}
 .workspace{display:grid;grid-template-columns:minmax(290px,1.15fr) minmax(360px,2fr) minmax(260px,1fr);gap:22px;align-items:start}
 .card{background:#fffdf7;border:2px solid var(--ink);border-radius:var(--r);padding:18px;box-shadow:0 5px 0 var(--ink)}
-.card+.card{margin-top:20px}
+.left,.side{display:flex;flex-direction:column;gap:20px}
+body:not(.started) .lead{display:none}
+body.started .roster .sub,body.started .roster .add,body.started .roster .tools,body.started .roster .shuffle,body.started .roster .note,body.started #loadPost,body.started #clearBtn{display:none}
+body.started .roster .list-head{margin-top:10px}
 .card h2{font-size:20px;margin:0;font-weight:800;letter-spacing:-.4px}
 .head{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .pill{font-weight:800;font-size:13px;background:var(--gold);border:2px solid var(--ink);border-radius:99px;padding:2px 10px}
@@ -78,7 +81,7 @@ main{max-width:1500px;margin:auto;padding:18px 4% 10px}
 canvas{display:block;width:100%;height:auto;aspect-ratio:600/830;background:#1f2a36}
 .overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:#1b1c21e0;color:var(--cream);line-height:1.5;padding:20px}
 .overlay img{width:96px;height:auto}.overlay h3{font-size:24px;margin:10px 0 4px}
-.thanks{display:flex;align-items:center;justify-content:center;gap:10px;margin:14px 0 0;padding-top:14px;border-top:2px dashed var(--line);font-weight:700;color:var(--ink)!important}
+.thanks{display:block;text-align:center;margin:12px 0 0;padding-top:14px;border-top:2px dashed var(--line);font-weight:700;color:var(--ink)!important}
 .thanks img{height:70px;width:auto;flex:none}
 .tie-face{width:72px;height:auto;display:block;margin:0 auto 6px}.overlay p{margin:0;color:#c9d3dc;font-size:14px}
 .pause{position:absolute;inset:0;display:grid;place-items:center;background:#1b1c2180;color:var(--cream);font:800 34px "Bricolage Grotesque",sans-serif;letter-spacing:4px}
@@ -102,14 +105,18 @@ canvas{display:block;width:100%;height:auto;aspect-ratio:600/830;background:#1f2
 .prize-art .badge{position:absolute;left:12px;top:12px;background:var(--gold);border:2px solid var(--ink);border-radius:99px;padding:4px 12px;font:800 13px "DM Sans",sans-serif;line-height:1.3}
 .prize-body{background:#fffdf7;border-top:2px solid var(--ink);padding:14px 16px 16px}
 .prize-body h2{font-size:24px}
-.traits{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 8px}
-.traits span{font-size:12px;font-weight:600;background:var(--cream2);border:1.5px solid var(--line);border-radius:8px;padding:3px 8px}
-.prize-links{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
-.prize-links a{font-size:13px;font-weight:700;color:var(--blue)}
-.post{display:flex;align-items:center;gap:12px;margin-top:12px;padding-top:12px;border-top:2px dashed var(--line)}
-.post img{width:56px;height:64px;border-radius:12px;border:2px solid var(--ink);object-fit:contain;object-position:center bottom;padding:4px 4px 0;flex:none;background:linear-gradient(#7cc8f0 78%,#7bd65a 78%)}
-.post b{display:block;font:800 15px "Bricolage Grotesque",sans-serif}
-.post a{font-size:13px;font-weight:700;color:var(--blue)}
+.prize-sub{margin:4px 0 8px;font-size:14px;color:var(--slate);font-weight:600}
+.prize-link{font-size:13px;font-weight:700;color:var(--blue)}
+.open-x{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:800;color:var(--cream);background:var(--ink);border-radius:99px;padding:5px 12px;text-decoration:none}
+.tweet{margin-top:12px}.tweet .twitter-tweet{margin:0!important}
+blockquote.twitter-tweet{margin:0;padding:0}
+.tw-fallback{border:2px solid var(--line);border-radius:16px;padding:14px;background:#fff}
+.tw-head{display:flex;align-items:center;gap:10px;margin-bottom:10px}.tw-head b{display:block;font-size:15px}.tw-head small{color:var(--muted);font-size:13px}
+.tw-x{width:38px;height:38px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;flex:none}
+.tw-media{position:relative;height:170px;border-radius:12px;overflow:hidden;background:linear-gradient(#7cc8f0 80%,#7bd65a 80%);border:2px solid var(--ink);display:flex;justify-content:center;align-items:flex-end}
+.tw-media span{position:absolute;top:10px;left:0;right:0;text-align:center;font:800 26px "Bricolage Grotesque",sans-serif;color:var(--gold);-webkit-text-stroke:1.5px var(--ink);paint-order:stroke}
+.tw-media img{height:112px;width:auto;margin-bottom:14px;filter:drop-shadow(0 3px 0 #0003)}
+.tw-fallback p{font-size:14px;line-height:1.5;margin:10px 0 6px}.tw-fallback a{font-size:13px;font-weight:700;color:var(--blue)}
 
 /* Leaderboard */
 .lead-sum{font-size:14px;margin:10px 0 6px;line-height:1.5}.lead-sum strong{display:block;font:800 17px "Bricolage Grotesque",sans-serif}
@@ -146,7 +153,7 @@ footer{margin-top:120px;background:var(--ink);color:#c9d3dc;border-top:6px solid
 .mcfly{display:flex;align-items:flex-end;gap:6px;margin-top:-70px;flex:none}
 .mcfly img{width:auto;height:118px;filter:drop-shadow(0 4px 0 #0e1116)}
 .bubble{position:relative;align-self:flex-start;background:var(--cream);color:var(--ink);border:2px solid var(--ink);border-radius:16px;padding:8px 14px;font:800 17px "Bricolage Grotesque",sans-serif;white-space:nowrap;box-shadow:0 3px 0 #0e1116}
-.bubble:after{content:"";position:absolute;right:-9px;bottom:10px;border:8px solid transparent;border-left-color:var(--ink)}
+.bubble:after{content:"";position:absolute;left:-17px;bottom:10px;border:8px solid transparent;border-right-color:var(--ink)}
 .foot-text{flex:1;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-bottom:4px}
 .foot-text strong{color:var(--cream);font:800 18px "Bricolage Grotesque",sans-serif;display:block}
 
@@ -160,12 +167,15 @@ textarea{width:100%;min-height:200px;border:2px solid var(--ink);border-radius:1
 .err{color:#c4401c;font-size:14px;min-height:1em}
 .acts{display:flex;gap:10px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
 .win{text-align:center;width:min(520px,calc(100% - 28px))}
-.win-art{width:220px;max-width:70%;aspect-ratio:1;margin:6px auto 14px;border:3px solid var(--ink);border-radius:20px;overflow:hidden;background:var(--coral);transform:rotate(-3deg);box-shadow:0 6px 0 var(--ink)}
+.win-art{width:190px;max-width:60%;aspect-ratio:1;margin:6px auto 14px;border:3px solid var(--ink);border-radius:20px;overflow:hidden;background:var(--coral);transform:rotate(-3deg);box-shadow:0 6px 0 var(--ink)}
 .win-art img{width:100%;height:100%;object-fit:cover;display:block}
 .eyebrow{font-weight:800;font-size:14px;color:var(--orange)}
 .win h2{font-size:clamp(30px,6vw,44px);overflow-wrap:anywhere;line-height:1.1;margin:6px 0}
-.win-score{display:inline-block;background:var(--gold);border:2px solid var(--ink);border-radius:14px;padding:8px 18px;margin:8px 0 18px;font-weight:700}
-.win-score b{font:800 30px "Bricolage Grotesque",sans-serif;margin-right:6px}
+.win-row{display:flex;align-items:flex-end;justify-content:center;gap:10px;margin:6px 0 4px}
+.win-row p{margin:8px 0 0;font-size:14px;max-width:220px}
+.win-fly{height:190px;width:auto;flex:none;filter:drop-shadow(0 6px 0 #1b1c2130)}
+.win-score{display:inline-flex;align-items:baseline;gap:8px;background:var(--gold);border:3px solid var(--ink);border-radius:18px;padding:10px 22px;font-weight:800;font-size:18px;box-shadow:0 5px 0 var(--ink)}
+.win-score b{font:800 64px "Bricolage Grotesque",sans-serif;line-height:.9}
 .tie-names{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0}
 .tie-names span{background:var(--cream2);border:2px solid var(--ink);border-radius:99px;padding:6px 14px;font-weight:700}
 .all{max-height:56dvh;overflow:auto;margin-top:10px}
@@ -186,15 +196,29 @@ body.show .cam-btn:hover,body.show .cam-btn:focus-visible,body.show .cam-btn[ari
 .cam video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1);display:block;pointer-events:none}
 
 /* Display mode for the big screen */
-body.show .roster,body.show .settings-card,body.show footer,body.show .foot,body.show .hero .brand small{display:none}
-body.show .workspace{grid-template-columns:minmax(300px,700px) 300px;justify-content:center}
+body.show #setBtn,body.show .post-card,body.show footer,body.show .foot,body.show .hero .brand small,body.show .roster .sub,body.show .roster .add,body.show .roster .tools,body.show .roster .note,body.show.started .roster{display:none}
+body.show .workspace{grid-template-columns:minmax(230px,300px) minmax(300px,700px) minmax(230px,300px);justify-content:center}
 body.show .game{width:min(100%,calc((100dvh - 250px)*.723 + 80px));justify-self:center}
 body.show .hero-in{padding:12px 3%}body.show main{padding-top:14px}
 
-@media(max-width:1100px){.workspace{grid-template-columns:280px minmax(320px,1fr)}.side{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.side .card+.card{margin-top:0}.prize-art{aspect-ratio:4/3}
-body.show .workspace{grid-template-columns:minmax(280px,1fr) 260px}body.show .side{grid-column:auto;display:block}body.show .side .card+.card{margin-top:20px}}
-@media(max-width:760px){.workspace{display:flex;flex-direction:column}.game{order:0;width:100%}.roster{order:1;width:100%}.side{order:2;display:flex;flex-direction:column;width:100%}.side .card+.card{margin-top:0}
-.rail{width:62px;padding-top:30px}.shell-top small{display:none}.release{width:60px;height:130px}.controls,.bar,.foot{margin-right:62px}.hero-actions .btn{padding:8px 12px;font-size:13px}.brand .logo{width:44px}.mcfly{margin-top:0}.foot-in{flex-direction:column;align-items:center;text-align:center}.foot-text{justify-content:center}}
+@media(max-width:1100px){.workspace{grid-template-columns:280px minmax(320px,1fr)}.side{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}.prize-art{aspect-ratio:4/3}
+body.show .workspace{grid-template-columns:220px minmax(280px,1fr) 220px}body.show .side{grid-column:auto;display:flex}body.show .prize-art{aspect-ratio:1}}
+@media(max-width:760px){
+main{padding:14px 16px 10px}.hero-in{padding:10px 16px;gap:10px;flex-wrap:nowrap}h1{font-size:24px;letter-spacing:-.5px}.brand{gap:10px}.brand small{font-size:12px}.brand .logo{width:42px}
+.hero-actions .btn{min-height:38px;padding:6px 10px;font-size:12px}
+.workspace{display:flex;flex-direction:column;align-items:stretch;gap:16px}.left,.side{display:contents}
+.prize{order:0}.game{order:1}.lead{order:2}.roster{order:3}.post-card{order:4}
+.prize{display:flex;align-items:stretch}.prize-art{width:116px;aspect-ratio:1;flex:none}.prize-art .badge{left:6px;top:6px;font-size:11px;padding:2px 8px}
+.prize-body{border-top:0;border-left:2px solid var(--ink);display:flex;flex-direction:column;justify-content:center;padding:10px 14px}.prize-body h2{font-size:21px}.prize-sub{font-size:13px;margin:2px 0 4px}
+.card:not(.prize){padding:16px}.topline{font-size:13px}
+.machine{flex-direction:column}.shell{border-width:6px;border-radius:18px 18px 0 0;box-shadow:none}.shell-top{font-size:14px;padding:0 6px 6px}.shell-top small{display:none}
+.rail{width:auto;padding:0}.release{width:100%;height:62px;margin:0;border:2px solid var(--ink);border-top:0;border-radius:0 0 18px 18px;flex-direction:row;gap:10px;padding:0;font-size:15px;box-shadow:0 5px 0 #1a9c48}.release b{font-size:26px}.release svg{width:22px;height:22px}
+.controls{margin:18px 0 8px}.bar,.foot{margin-right:0}
+.names{max-height:200px}.toast{bottom:12px}
+.cam{width:150px;height:150px;inset:auto 12px 12px auto}.cam.big{width:220px;height:220px}
+.mcfly{margin-top:0}.foot-in{flex-direction:column;align-items:center;text-align:center}.foot-text{justify-content:center}
+dialog{padding:22px 18px}.win-art{width:150px}.win-fly{height:140px}.win-score b{font-size:48px}.win-score{padding:8px 16px;font-size:15px}
+}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.confetti{display:none}}
 </style>
 </head>
@@ -208,17 +232,26 @@ body.show .workspace{grid-template-columns:minmax(280px,1fr) 260px}body.show .si
 </div></header>
 
 <main><section class="workspace" aria-label="Franky Plinko giveaway">
-  <aside class="roster card">
+  <div class="left">
+    <section class="card lead" aria-live="off">
+      <div class="head"><h2>Leaderboard</h2><span id="live" class="pill" style="background:var(--green)">LIVE</span></div>
+      <div id="leadSum" class="lead-sum"><strong>The pond is quiet.</strong><span>Top five appear here once balls land.</span></div>
+      <ol id="scores" class="scores"></ol>
+      <button id="allBtn" class="link" type="button">See every slot ↗</button>
+      <div id="log" class="log" hidden><h3>Round log</h3><div id="logList"></div></div>
+    </section>
+  <section class="roster card">
     <div class="head"><h2>Entrants</h2><span id="count" class="pill">0</span></div>
     <p class="sub">Add every name in the drawing. Shuffle sets the slot order on the board.</p>
     <form id="addForm" class="add"><label class="sr-only" for="nameInput">Entrant name</label><input id="nameInput" type="text" maxlength="40" placeholder="Type a name, press Enter" autocomplete="off"><button id="addBtn" type="submit" aria-label="Add name">+</button></form>
     <div class="tools"><button id="pasteBtn" class="btn small" type="button">Paste list</button><button id="csvBtn" class="btn small" type="button">Import CSV</button><input id="csvInput" type="file" accept=".csv,.txt,text/csv,text/plain" hidden></div>
-    <button id="shuffleBtn" class="btn gold shuffle" type="button">⤨ Shuffle the order</button>
+    <button id="shuffleBtn" class="btn gold shuffle" type="button">⤨ Shuffle names &amp; board</button>
     <div class="list-head"><span>SLOT · NAME</span><span><button id="loadPost" class="link" type="button">Load post entries</button> · <button id="clearBtn" class="link" type="button">Clear all</button></span></div>
     <ul id="names" class="names" aria-label="Entrants in slot order"></ul>
     <p class="note">Slot order is locked once balls drop. Your list stays in this browser until you clear it.</p>
     <img class="clan" src="assets/nibbles-clan.avif" alt="Franky and the Nibbles clan" width="1864" height="1071">
-  </aside>
+  </section>
+  </div>
 
   <div class="game">
     <div class="topline"><span class="st"><span id="led" class="led"></span><span id="status">READY TO DROP</span></span><span id="roundTag" class="tag">MAIN DROP</span></div>
@@ -234,7 +267,7 @@ body.show .workspace{grid-template-columns:minmax(280px,1fr) 260px}body.show .si
       </div>
       <div class="rail"><button id="releaseBtn" class="release" aria-label="Drop balls"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v15m-6-6 6 6 6-6" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="releaseText">DROP</span><b id="releaseNum">100</b></button></div>
     </div>
-    <div class="controls"><div class="count"><strong id="landed">0<span> / 100</span></strong><small>BALLS LANDED</small></div><div class="tools" style="margin:0"><button id="pauseBtn" class="btn small" disabled>Ⅱ Pause</button><button id="resetBtn" class="btn small">↻ Reset</button></div></div>
+    <div class="controls"><div class="count"><strong id="landed">0<span> / 100</span></strong><small>BALLS LANDED</small></div><div class="tools" style="margin:0"><button id="setBtn" class="btn small" type="button">⚙ Settings</button><button id="pauseBtn" class="btn small" disabled>Ⅱ Pause</button><button id="resetBtn" class="btn small">↻ Reset</button></div></div>
     <div class="bar"><div id="barFill"></div></div>
     <p id="foot" class="foot">Shuffle, then hit the green button. Most balls wins. A tie sends the tied names to a 10-ball tiebreaker.</p>
   </div>
@@ -244,46 +277,52 @@ body.show .workspace{grid-template-columns:minmax(280px,1fr) 260px}body.show .si
       <div class="prize-art"><img id="prizeImg" alt="Nibble #4168, a grey raccoon Nibble in a blue vest on a coral pink background"><span class="badge">The prize</span></div>
       <div class="prize-body">
         <h2>Nibble #4168</h2>
-        <div class="traits"><span>Raccoon</span><span>Coral Pink</span><span>Raccoon Lump</span><span>Suspicious Eyes</span><span>Blue Vest</span><span>Smile</span><span>Grey</span></div>
-        <div class="prize-links"><a href="https://opensea.io/collection/the-nibbles" target="_blank" rel="noopener">The Nibbles on OpenSea ↗</a><button id="swapImg" class="link" type="button">Use my own image</button><input id="imgInput" type="file" accept="image/*" hidden></div>
-        <div class="post"><img src="assets/stmcfly.avif" alt="The STMcFly skin" width="100" height="161"><div><b>Celebrating the STMcFly skin</b><a href="https://x.com/Teacher96_Katie/status/2124978628035260803" target="_blank" rel="noopener">See the giveaway post on X ↗</a></div></div>
+        <p class="prize-sub">Giveaway celebrating the STMcFly skin</p>
+        <a class="prize-link" href="https://opensea.io/collection/the-nibbles" target="_blank" rel="noopener">The Nibbles on OpenSea ↗</a>
       </div>
     </section>
-    <section class="card">
-      <div class="head"><h2>Leaderboard</h2><span id="live" class="pill" style="background:var(--green)">LIVE</span></div>
-      <div id="leadSum" class="lead-sum"><strong>The pond is quiet.</strong><span>Top five appear here once balls land.</span></div>
-      <ol id="scores" class="scores"></ol>
-      <button id="allBtn" class="link" type="button">See every slot ↗</button>
-      <div id="log" class="log" hidden><h3>Round log</h3><div id="logList"></div></div>
+    <section class="card post-card">
+      <div class="head"><h2>The post</h2><a class="open-x" href="https://x.com/Teacher96_Katie/status/2124978628035260803" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M17.75 3h3.07l-6.7 7.66L22 21h-6.17l-4.83-6.32L5.47 21H2.4l7.17-8.2L2 3h6.32l4.37 5.78L17.75 3Zm-1.08 16.17h1.7L7.4 4.73H5.58l11.09 14.44Z"/></svg><span>Open on X</span></a></div>
+      <div class="tweet">
+        <blockquote class="twitter-tweet" data-dnt="true" data-conversation="none" data-align="center">
+          <div class="tw-fallback">
+            <div class="tw-head"><span class="tw-x"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M17.75 3h3.07l-6.7 7.66L22 21h-6.17l-4.83-6.32L5.47 21H2.4l7.17-8.2L2 3h6.32l4.37 5.78L17.75 3Zm-1.08 16.17h1.7L7.4 4.73H5.58l11.09 14.44Z"/></svg></span><span><b>Teacher96_Katie</b><small>@Teacher96_Katie</small></span></div>
+            <div class="tw-media"><span>STMcFly</span><img src="assets/stmcfly.avif" alt="The STMcFly skin" width="100" height="161"></div>
+            <p>Nibble #4168 giveaway celebrating the STMcFly skin. Entries closed, Franky Plinko picks the winner.</p>
+            <a href="https://twitter.com/Teacher96_Katie/status/2124978628035260803" target="_blank" rel="noopener">View the post on X ↗</a>
+          </div>
+        </blockquote>
+      </div>
     </section>
-    <section class="card settings-card"><details class="settings"><summary>Board settings</summary>
-      <div class="row"><label for="layoutSel">Bouncers</label><select id="layoutSel"><option value="classic">Classic grid</option><option value="scatter">Scattered</option><option value="party">Big bounce</option></select></div>
-      <div class="row"><span>Palette</span><div class="palettes" role="group" aria-label="Color palette" id="palettes"></div></div>
-      <div class="row"><label for="speedSel">Speed</label><select id="speedSel"><option value="1">Normal</option><option value="1.5">Fast</option><option value="2">Turbo</option></select></div>
-      <div class="row"><label for="autoShuf">Shuffle before every drop</label><input id="autoShuf" class="switch" type="checkbox" role="switch"></div>
-      <div class="row"><label for="soundT">Arcade sounds</label><input id="soundT" class="switch" type="checkbox" role="switch"></div>
-    </details></section>
   </aside>
 </section></main>
-<footer><div class="foot-in"><img class="lounge" src="assets/franky-grass.avif" alt="Franky the Frog lounging in the grass" width="450" height="500" loading="lazy"><div class="mcfly"><span class="bubble">Thank you for joining!</span><img src="assets/stmcfly.avif" alt="STMcFly" width="100" height="161" loading="lazy"></div><div class="foot-text"><span><strong>Franky Plinko</strong>Nibble #4168 giveaway</span><span>Franky the Frog and The Nibbles belong to Lonely Lily Studios.</span></div></div></footer>
+<footer><div class="foot-in"><img class="lounge" src="assets/franky-grass.avif" alt="Franky the Frog lounging in the grass" width="450" height="500" loading="lazy"><div class="mcfly"><img src="assets/stmcfly.avif" alt="STMcFly" width="100" height="161" loading="lazy"><span class="bubble">Thank you for joining!</span></div><div class="foot-text"><span><strong>Franky Plinko</strong>Nibble #4168 giveaway</span><span>Franky the Frog and The Nibbles belong to Lonely Lily Studios.</span></div></div></footer>
 
 <div id="announcer" class="sr-only" aria-live="polite"></div><div id="fx" class="fx" popover="manual" aria-hidden="true"></div><div id="camBox" class="cam" popover="manual" title="Drag to move. Double-click to resize."><video id="camVid" autoplay muted playsinline></video></div><div id="toast" class="toast" role="status" hidden></div>
 
 <dialog id="pasteDlg"><form id="pasteForm"><button type="button" class="x-close close" aria-label="Close">×</button><h2>Paste the list</h2><p>One name per line, or separated by commas. A CSV with a Name column works too.</p><label class="sr-only" for="pasteIn">Names</label><textarea id="pasteIn" placeholder="Here4it&#10;Chonker00&#10;JeremyKnows"></textarea><div class="modes"><label><input type="radio" name="mode" value="replace" checked> Replace list</label><label><input type="radio" name="mode" value="append"> Add to list</label></div><p id="pasteErr" class="err" role="alert"></p><button class="btn green" type="submit" style="width:100%">Add to the pond</button></form></dialog>
 
+<dialog id="setDlg"><button class="x-close close" aria-label="Close">×</button><h2>Board settings</h2>
+      <div class="row"><label for="layoutSel">Bouncers</label><select id="layoutSel"><option value="classic">Classic grid</option><option value="scatter">Scattered</option><option value="party">Big bounce</option></select></div>
+      <div class="row"><span>Palette</span><div class="palettes" role="group" aria-label="Color palette" id="palettes"></div></div>
+      <div class="row"><label for="speedSel">Speed</label><select id="speedSel"><option value="1">Normal</option><option value="1.5">Fast</option><option value="2">Turbo</option></select></div>
+      <div class="row"><label for="autoShuf">Shuffle before every drop</label><input id="autoShuf" class="switch" type="checkbox" role="switch"></div>
+      <div class="row"><label for="soundT">Arcade sounds</label><input id="soundT" class="switch" type="checkbox" role="switch"></div>
+    <div class="acts"><button class="btn gold close">Done</button></div></dialog>
+
 <dialog id="confirmDlg"><h2 id="cTitle">Are you sure?</h2><p id="cMsg"></p><div class="acts"><button id="cNo" class="btn">Cancel</button><button id="cYes" class="btn gold">Yes</button></div></dialog>
 
 <dialog id="tieDlg" class="win"><img class="tie-face" src="assets/franky-logo.avif" alt=""><div class="eyebrow">IT'S A TIE</div><h2 id="tieTitle">Tiebreaker time</h2><p id="tieMsg"></p><div id="tieNames" class="tie-names"></div><button id="tieGo" class="btn green" style="width:100%">Drop 10 tiebreaker balls ↓</button><button class="link close" style="margin-top:12px">Look at the board first</button></dialog>
 
-<dialog id="winDlg" class="win"><button class="x-close close" aria-label="Close">×</button><div class="win-art"><img id="winImg" alt="Nibble #4168"></div><div class="eyebrow">NIBBLE #4168 GOES TO</div><h2 id="winName"></h2><div class="win-score"><b id="winCount"></b><span id="winOf"></span></div><p id="winDetail" style="margin-top:0"></p><p class="thanks"><img src="assets/stmcfly.avif" alt=""><span id="winThanks">Thank you for joining!</span></p><div class="acts" style="justify-content:center"><button id="copyBtn" class="btn">Copy result</button><button class="btn gold close">Back to the board</button></div></dialog>
+<dialog id="winDlg" class="win"><button class="x-close close" aria-label="Close">×</button><div class="win-art"><img id="winImg" alt="Nibble #4168"></div><div class="eyebrow">NIBBLE #4168 GOES TO</div><h2 id="winName"></h2><div class="win-row"><img class="win-fly" src="assets/stmcfly.avif" alt="STMcFly" width="100" height="161"><div><div class="win-score"><b id="winCount"></b><span id="winOf"></span></div><p id="winDetail"></p></div></div><p class="thanks" id="winThanks">Thank you for joining!</p><div class="acts" style="justify-content:center"><button id="saveBtn" class="btn green">⤓ Save post image</button><button id="copyBtn" class="btn">Copy text</button><button class="btn gold close">Back to the board</button></div></dialog>
 
 <dialog id="allDlg"><button class="x-close close" aria-label="Close">×</button><h2>Every slot</h2><p id="allCap"></p><div id="allList" class="all"></div></dialog>
 
 <script>
 {
 "use strict";
-const W=600,H=830,FLOOR=721,MAIN_BALLS=100,TIE_BALLS=10,KEY='franky-plinko-4168-v2';
-const POST_ENTRIES=['Thaking 1315','Ham G','Cosmic Comet 10','Rudeawaken777','T1mlivingston','Goki','Rozay','JelizaRose','NaderG','Ninj4h.eth','Sophiii','Hawk','Lostsoulsurfer','Orpaz.eth','YanourouG','McFly','Shadow','Cadarn','Wes'];
+const W=600,H=830,FLOOR=721,MAIN_BALLS=100,TIE_BALLS=10,KEY='franky-plinko-4168-v3';
+const POST_ENTRIES=['Thaking 1315','Ham G','Cosmic Comet 10','Rudeawaken777','Goki','Rozay','JelizaRose','NaderG','Ninj4h.eth','Sophiii','Hawk','Lostsoulsurfer','Orpaz.eth','YanourouG','McFly','Shadow','Cadarn','Wes'];
 const PRIZE_SRCS=["assets/nibble-4168.avif","https://d24r2edyfve7yo.cloudfront.net/nibbles/images/4168.png","https://i2c.seadn.io/ethereum/0x5e52d41f0e40d7cdb204db0d09659846f7404547/62758fe2aaf59c79202c2c0c2af2bb/f962758fe2aaf59c79202c2c0c2af2bb.png?w=1000"];
 const PLACEHOLDER="data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><rect width="200" height="200" fill="#ff8f87"/><circle cx="100" cy="112" r="56" fill="#9aa3ab" stroke="#1b1c21" stroke-width="5"/><circle cx="62" cy="64" r="20" fill="#9aa3ab" stroke="#1b1c21" stroke-width="5"/><circle cx="138" cy="64" r="20" fill="#9aa3ab" stroke="#1b1c21" stroke-width="5"/><rect x="58" y="96" width="84" height="26" rx="13" fill="#3e5569"/><circle cx="80" cy="109" r="6" fill="#fff9eb"/><circle cx="120" cy="109" r="6" fill="#fff9eb"/><path d="M82 140q18 12 36 0" fill="none" stroke="#1b1c21" stroke-width="5" stroke-linecap="round"/><text x="100" y="190" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="18" fill="#1b1c21">#4168</text></svg>');
 const PALETTES={franky:['#0099ff','#30df6b','#ffc821'],sunset:['#fb5f10','#f99b28','#ff8f87'],grape:['#9e4eff','#08a8f9','#30df6b']};
@@ -317,20 +356,20 @@ class Plinko{
 }
 
 /* State */
-const state={names:[...POST_ENTRIES],layout:'classic',pegs:preset('classic'),palette:'franky',speed:1,sound:false,autoShuffle:false,customImg:null};
-try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&typeof s==='object'){if(Array.isArray(s.names)&&s.names.every(n=>typeof n==='string'&&n.length<=40))state.names=s.names.slice(0,200);if(PALETTES[s.palette])state.palette=s.palette;if(['classic','scatter','party'].includes(s.layout)){state.layout=s.layout;state.pegs=preset(s.layout);}if([1,1.5,2].includes(s.speed))state.speed=s.speed;state.sound=!!s.sound;state.autoShuffle=!!s.autoShuffle;if(typeof s.customImg==='string'&&s.customImg.startsWith('data:image/'))state.customImg=s.customImg;}}catch{}
+const state={names:[...POST_ENTRIES],layout:'classic',pegs:preset('classic'),palette:'franky',speed:1,sound:false,autoShuffle:false};
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&typeof s==='object'){if(Array.isArray(s.names)&&s.names.every(n=>typeof n==='string'&&n.length<=40))state.names=s.names.slice(0,200);if(PALETTES[s.palette])state.palette=s.palette;if(['classic','scatter','party'].includes(s.layout)){state.layout=s.layout;state.pegs=preset(s.layout);}if([1,1.5,2].includes(s.speed))state.speed=s.speed;state.sound=!!s.sound;state.autoShuffle=!!s.autoShuffle;}}catch{}
 let nextPuff=8,game=null,paused=false,phase='idle',tieLevel=0,pendingTie=null,history=[],finalWinner=null,lastFrame=0,acc=0,lastUI=0,sparks=[],soundCtx=null,lastSound=0,toastT,display=false;
 const canvas=$('board'),ctx=canvas.getContext('2d'),reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const running=()=>!!game&&!game.done;
 const locked=()=>running()||!!pendingTie||phase==='tiebreak';
 const colors=()=>PALETTES[state.palette];
-function persist(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch{}}
+function persist(){try{const{pegs,...keep}=state;localStorage.setItem(KEY,JSON.stringify(keep));}catch{}}
 function toast(m){$('toast').textContent=m;$('toast').hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>$('toast').hidden=true,4200);}
 function el(t,c,txt){const n=document.createElement(t);if(c)n.className=c;if(txt!==undefined)n.textContent=txt;return n;}
 function slotColor(i){return SLOT_COLORS[i%SLOT_COLORS.length];}
 
 /* Prize image with fallbacks */
-function setPrize(img){let i=0;const tryNext=()=>{if(state.customImg){img.src=state.customImg;return;}img.src=i<PRIZE_SRCS.length?PRIZE_SRCS[i++]:PLACEHOLDER;};img.onerror=()=>{if(state.customImg){state.customImg=null;}tryNext();};tryNext();}
+function setPrize(img){let i=0;const tryNext=()=>{img.src=i<PRIZE_SRCS.length?PRIZE_SRCS[i++]:PLACEHOLDER;};img.onerror=tryNext;tryNext();}
 function refreshPrize(){setPrize($('prizeImg'));setPrize($('winImg'));}
 
 /* Rendering */
@@ -369,6 +408,7 @@ function renderStatus(){
   const tb=$('tieBar');tb.hidden=!(phase==='tiebreak'&&running());if(!tb.hidden)tb.textContent=`Tiebreaker ${tieLevel} · ${game.names.length} names · ${TIE_BALLS} balls`;
 }
 function render(flash){
+  document.body.classList.toggle('started',!!game);
   renderNames(flash);renderScores();renderStatus();
   const lock=locked();
   ['nameInput','addBtn','pasteBtn','csvBtn','layoutSel','loadPost'].forEach(id=>$(id).disabled=lock);
@@ -389,7 +429,7 @@ function resetAll(){game=null;paused=false;phase='idle';tieLevel=0;pendingTie=nu
 function begin(names,total){nextPuff=total<=TIE_BALLS?2:8;game=new Plinko(names,state.pegs,total);paused=false;acc=0;lastFrame=performance.now();sparks=[];if(state.sound)initSound();render();}
 function startMain(){
   if(locked()||state.names.length<2||finalWinner)return;
-  if(state.autoShuffle){state.names=shuffle(state.names);persist();render(true);}
+  if(state.autoShuffle){state.names=shuffle(state.names);shuffleBoard();persist();render(true);draw();}
   history=[];phase='main';begin(state.names,MAIN_BALLS);
   $('announcer').textContent=`Main drop started. ${state.names.length} entrants, ${MAIN_BALLS} balls.`;
 }
@@ -475,7 +515,8 @@ function frame(now){
 
 /* Events */
 $('addForm').addEventListener('submit',e=>{e.preventDefault();const n=$('nameInput').value.trim().replace(/\s+/g,' ');if(!n)return;if(state.names.some(x=>x.toLowerCase()===n.toLowerCase()))toast(`${n} is already in. Added again as a second entry.`);setNames([...state.names,n]);$('nameInput').value='';$('nameInput').focus();});
-$('shuffleBtn').addEventListener('click',()=>{if(locked()||state.names.length<2)return;state.names=shuffle(state.names);persist();game=null;history=[];finalWinner=null;render(true);draw();$('announcer').textContent='Order shuffled. New slot order: '+state.names.join(', ');beep(880,.06);toast('Order shuffled. Slots are set.');});
+function shuffleBoard(){const combos=[];for(const l of ['classic','scatter','party'])for(const pl of Object.keys(PALETTES))if(l==='scatter'||l!==state.layout||pl!==state.palette)combos.push([l,pl]);const [l,pl]=combos[Math.floor(random()*combos.length)];state.layout=l;state.palette=pl;state.pegs=preset(l);}
+$('shuffleBtn').addEventListener('click',()=>{if(locked()||state.names.length<2)return;state.names=shuffle(state.names);shuffleBoard();persist();game=null;history=[];finalWinner=null;render(true);draw();$('announcer').textContent='Order shuffled. New slot order: '+state.names.join(', ');beep(880,.06);toast('Names and board shuffled. Slots are set.');});
 $('pasteBtn').addEventListener('click',()=>{$('pasteErr').textContent='';openDlg($('pasteDlg'));$('pasteIn').focus();});
 $('pasteForm').addEventListener('submit',e=>{e.preventDefault();try{const n=namesFromText($('pasteIn').value);if(!n.length)throw new Error('Add at least one name first.');const mode=new FormData(e.target).get('mode');const list=mode==='append'?[...state.names,...n]:n;if(list.length>200)throw new Error('Up to 200 names per board.');setNames(list);$('pasteDlg').close();$('pasteIn').value='';toast(`${n.length} names added.`);}catch(err){$('pasteErr').textContent=err.message;}});
 $('csvBtn').addEventListener('click',()=>$('csvInput').click());
@@ -493,9 +534,34 @@ const palBox=$('palettes');Object.entries(PALETTES).forEach(([k,c])=>{const b=el
 $('speedSel').addEventListener('change',e=>{state.speed=+e.target.value;persist();});
 $('autoShuf').addEventListener('change',e=>{state.autoShuffle=e.target.checked;persist();});
 $('soundT').addEventListener('change',e=>{state.sound=e.target.checked;if(state.sound){initSound();beep(660,.08);}persist();});
+$('setBtn').addEventListener('click',()=>openDlg($('setDlg')));
 $('allBtn').addEventListener('click',()=>{renderAll();openDlg($('allDlg'));});
-$('swapImg').addEventListener('click',()=>$('imgInput').click());
-$('imgInput').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';if(!f)return;if(f.size>3*1048576){toast('Pick an image under 3 MB.');return;}const r=new FileReader();r.onload=()=>{state.customImg=r.result;persist();refreshPrize();toast('Prize image updated.');};r.readAsDataURL(f);});
+function loadImg(src){return new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src;});}
+function rrect(c,x,y,w,h,r){c.beginPath();c.roundRect?c.roundRect(x,y,w,h,r):c.rect(x,y,w,h);}
+async function postImage(){
+  const cv=document.createElement('canvas'),c=cv.getContext('2d'),CW=1600,CH=900;cv.width=CW;cv.height=CH;
+  const [nib,fly,logo]=await Promise.all([loadImg($('winImg').src).catch(()=>null),loadImg('assets/stmcfly.avif'),loadImg('assets/franky-logo.avif')]);
+  const F='"Bricolage Grotesque","DM Sans",sans-serif';c.imageSmoothingQuality='high';
+  c.fillStyle='#1b1c21';c.fillRect(0,0,CW,CH);c.fillStyle='#fff9eb10';for(let y=20;y<CH;y+=30)for(let x=20;x<CW;x+=30){c.beginPath();c.arc(x,y,1.4,0,7);c.fill();}
+  c.fillStyle='#30df6b';c.fillRect(0,790,CW,110);c.fillStyle='#1a9c48';c.fillRect(0,790,CW,8);
+  c.drawImage(logo,60,40,74,68);c.font=`800 46px ${F}`;c.fillStyle='#fff9eb';c.textBaseline='alphabetic';c.fillText('Franky Plinko',150,92);const tw=c.measureText('Franky Plinko').width;c.fillStyle='#ffc821';c.fillText('.',150+tw,92);
+  c.save();c.translate(345,470);c.rotate(-.05);c.fillStyle='#0e1116';rrect(c,-255,-245,520,520,34);c.fill();c.fillStyle='#ff8f87';rrect(c,-265,-260,520,520,34);c.fill();
+  if(nib){c.save();rrect(c,-265,-260,520,520,34);c.clip();c.drawImage(nib,-265,-260,520,520);c.restore();}
+  c.lineWidth=10;c.strokeStyle='#1b1c21';rrect(c,-265,-260,520,520,34);c.stroke();c.restore();
+  const X=680;c.fillStyle='#fb5f10';c.font=`800 34px ${F}`;c.fillText('NIBBLE #4168 GOES TO',X,250);
+  let fs=120;c.font=`800 ${fs}px ${F}`;while(c.measureText(finalWinner).width>860&&fs>48){fs-=4;c.font=`800 ${fs}px ${F}`;}c.fillStyle='#fff9eb';c.fillText(finalWinner,X,250+fs*.95);
+  const fh=380,fw=fly.width*fh/fly.height;c.drawImage(fly,X-20,800-fh+20,fw,fh);
+  const BX=X-20+fw+24,cnt=$('winCount').textContent,of=$('winOf').textContent;c.font=`800 96px ${F}`;const w1=c.measureText(cnt).width;c.font=`800 38px ${F}`;const w2=c.measureText(of).width;
+  const by=470,bw=w1+w2+84,bh=130;c.fillStyle='#0e1116';rrect(c,BX,by+8,bw,bh,26);c.fill();c.fillStyle='#ffc821';rrect(c,BX,by,bw,bh,26);c.fill();c.lineWidth=5;c.strokeStyle='#1b1c21';c.stroke();
+  c.fillStyle='#1b1c21';c.font=`800 96px ${F}`;c.fillText(cnt,BX+30,by+101);c.font=`800 38px ${F}`;c.fillText(of,BX+30+w1+20,by+98);
+  c.fillStyle='#c9d3dc';c.font=`500 30px "DM Sans",sans-serif`;{const maxW=CW-70-BX;let line='',y=by+bh+60;for(const word of $('winDetail').textContent.split(' ')){const t=line?line+' '+word:word;if(c.measureText(t).width>maxW&&line){c.fillText(line,BX,y);line=word;y+=40;}else line=t;}c.fillText(line,BX,y);}
+  c.fillStyle='#1b1c21';c.font=`800 34px ${F}`;c.fillText($('winThanks').textContent,60,858);
+  return new Promise(ok=>cv.toBlob(ok,'image/png'));
+}
+$('saveBtn').addEventListener('click',async()=>{const btn=$('saveBtn');btn.disabled=true;try{await document.fonts?.ready;const blob=await postImage();const name=`franky-plinko-winner-${finalWinner.replace(/[^\w.-]+/g,'-')}.png`;const file=new File([blob],name,{type:'image/png'});
+  if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[file]})){try{await navigator.share({files:[file],text:`${finalWinner} wins Nibble #4168 in Franky Plinko!`});}catch(e){if(e.name!=='AbortError')throw e;}}
+  else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast('Post image saved.');}}
+  catch{toast('Could not make the image. Try a screenshot instead.');}finally{btn.disabled=false;}});
 $('copyBtn').addEventListener('click',async()=>{const last=history[history.length-1];const t=`Nibble #4168 winner: ${finalWinner}! ${last?`${Math.max(...last.counts)} of ${last.label==='Main drop'?MAIN_BALLS:TIE_BALLS} balls`:''}${tieLevel?` after ${tieLevel} tiebreaker${tieLevel>1?'s':''}`:''}. ${state.names.length} entrants in Franky Plinko. Thank you all for joining the STMcFly celebration!`;try{await navigator.clipboard.writeText(t);toast('Result copied.');}catch{toast(t);}});
 document.querySelectorAll('.close').forEach(b=>b.addEventListener('click',()=>b.closest('dialog').close()));
 document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target!==d)return;const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close();}));
@@ -512,5 +578,6 @@ document.fonts?.ready.then(draw);
 refreshPrize();render();requestAnimationFrame(frame);
 }
 </script>
+<script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
 </body>
 </html>

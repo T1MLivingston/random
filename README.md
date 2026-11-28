@@ -4,7 +4,10 @@ A single-page Plinko drawing for the Nibble #4168 giveaway that celebrates the S
 Open `index.html` in a browser (or serve the folder) and hit the green **DROP** button.
 
 - 100 balls drop across one slot per entrant. Most balls wins; ties go to a 10-ball tiebreaker.
-- The 19 entrants from the X post load by default. Use **Load post entries** to restore them.
+- The 18 entrants from the X post load by default. Use **Load post entries** to restore them.
+- **Shuffle names & board** mixes the slot order and picks a new bouncer layout and color palette. Fine-tune both under **⚙ Settings** next to Pause and Reset.
+- Once balls drop, the leaderboard takes over the left column.
+- The winner popup has **Save post image**, which saves a 1600×900 PNG for X (on phones it opens the share sheet).
 - Randomness uses `crypto.getRandomValues`.
 - In Display mode, a faint **Cam** button in the top bar shows your webcam in a round bubble for screen recordings. Drag it to move it, double-click to resize. It needs the https link (or localhost) and camera permission. Nothing is recorded or uploaded.
 
